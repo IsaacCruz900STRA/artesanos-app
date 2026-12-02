@@ -249,7 +249,7 @@
     // Cargar categorías
     async function cargarCategorias() {
       try {
-        const res = await fetch('frontend/**/*.html/api/categorias');
+        const res = await fetch('/api/categorias');
         const categorias = await res.json();
         const lista = document.getElementById('lista-categorias');
         lista.innerHTML = categorias.map(c => `
@@ -267,7 +267,7 @@
     async function cargarProductos() {
       const grid = document.getElementById('productosGrid');
       try {
-        const res = await fetch('frontend/**/*.html/api/productos');
+        const res = await fetch('/api/productos');
         todosLosProductos = await res.json();
         renderProductos(todosLosProductos);
       } catch(e) {
