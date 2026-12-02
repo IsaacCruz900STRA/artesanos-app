@@ -167,7 +167,7 @@ Deberías ver en la consola:
 ```
 [nodemon] starting `node server.js`
 [OK] Conectado a PostgreSQL
-[OK] Servidor corriendo en http://localhost:3000
+[OK] Servidor corriendo en frontend/**/*.html
 ```
 
 ---

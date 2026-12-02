@@ -167,7 +167,7 @@
     async function cargarArtesanos() {
       const grid = document.getElementById('artesanosGrid');
       try {
-        const res = await fetch('http://localhost:3000/api/artesanos');
+        const res = await fetch('frontend/**/*.html/api/artesanos');
         if (!res.ok) throw new Error();
         todosLosArtesanos = await res.json();
         renderArtesanos(todosLosArtesanos);

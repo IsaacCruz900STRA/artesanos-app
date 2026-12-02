@@ -218,7 +218,7 @@
       btn.textContent = 'Ingresando...';
 
       try {
-        const res  = await fetch('http://localhost:3000/api/auth/login', {
+        const res  = await fetch('frontend/**/*.html/api/auth/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password }),
@@ -272,7 +272,7 @@
       btn.textContent = 'Creando cuenta...';
 
       try {
-        const res  = await fetch('http://localhost:3000/api/auth/register', {
+        const res  = await fetch('frontend/**/*.html/api/auth/register', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ nombre, email, password, rol: rolSeleccionado }),

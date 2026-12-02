@@ -282,7 +282,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const API    = 'http://localhost:3000/api/admin';
+    const API    = 'frontend/**/*.html/api/admin';
     const usuario = JSON.parse(localStorage.getItem('usuario'));
     const token   = localStorage.getItem('token');
     const main    = document.getElementById('main-content');
@@ -430,7 +430,7 @@
     }
 
     async function apiFetch(url, opts = {}) {
-      const res = await fetch('http://localhost:3000/api/admin' + url, {
+      const res = await fetch('frontend/**/*.html/api/admin' + url, {
         ...opts,
         headers: { 'Content-Type':'application/json', 'Authorization':`Bearer ${token}`, ...(opts.headers||{}) },
       });

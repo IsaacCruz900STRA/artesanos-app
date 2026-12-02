@@ -192,7 +192,7 @@
     async function cargarProductos() {
       const grid = document.getElementById('productosGrid');
       try {
-        const res = await fetch('http://localhost:3000/api/productos');
+        const res = await fetch('frontend/**/*.html/api/productos');
         if (!res.ok) throw new Error();
         const productos = await res.json();
         if (productos.length === 0) {
