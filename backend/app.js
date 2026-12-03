@@ -17,6 +17,7 @@ app.use('/api/categorias',require('./routes/categoria.routes'));
 app.use('/api/artesanos', require('./routes/artesano.routes'));
 app.use('/api/admin',     require('./routes/admin.routes'));
 app.use('/api/upload',    require('./routes/upload.routes'));
+app.use('/api/monitor', require('./routes/monitor.routes'));
 
 // ── Servir frontend ──
 const frontendPath = path.join(__dirname, '..', 'frontend');
