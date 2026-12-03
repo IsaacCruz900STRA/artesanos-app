@@ -120,12 +120,12 @@
 
           <div class="rol-selector">
             <div class="rol-btn selected" id="rol-cliente" onclick="seleccionarRol('cliente')">
-              <span class="rol-emoji">🛍️</span>
+              <span class="rol-emoji" data-icon="bag"></span>
               <span class="rol-label">Cliente</span>
               <span class="rol-hint">Acceso inmediato</span>
             </div>
             <div class="rol-btn" id="rol-artesano" onclick="seleccionarRol('artesano')">
-              <span class="rol-emoji">🏺</span>
+              <span class="rol-emoji" data-icon="pottery"></span>
               <span class="rol-label">Artesano</span>
               <span class="rol-hint">Requiere aprobación</span>
             </div>
@@ -133,14 +133,14 @@
 
           <!-- Card de aviso antes de registrarse como artesano -->
           <div id="aviso-artesano" style="display:none; background:#fdf0ea; border:1px solid #f0c4a8; border-radius:8px; padding:0.8rem 1rem; margin-bottom:1rem; font-size:0.82rem; color:var(--terracota); line-height:1.5;">
-            ⚠️ Las cuentas de artesano requieren verificación por nuestro equipo antes de publicar productos. Recibirás acceso en 1–2 días hábiles.
+            <span data-icon="warning"></span> Las cuentas de artesano requieren verificación por nuestro equipo antes de publicar productos. Recibirás acceso en 1–2 días hábiles.
           </div>
 
           <div class="mensaje" id="msg-register"></div>
 
           <!-- Card post-registro artesano pendiente -->
           <div class="pendiente-card" id="pendiente-confirmacion">
-            <span class="p-emoji">⏳</span>
+            <span class="p-emoji" data-icon="check"></span>
             <h3>¡Solicitud enviada!</h3>
             <p>Tu cuenta de artesano está pendiente de verificación. Nuestro equipo revisará tu solicitud y te notificará a <span class="p-email" id="pendiente-email"></span> en 1–2 días hábiles.</p>
           </div>
@@ -168,6 +168,7 @@
 
   <footer>© 2026 ArtesanosMX</footer>
 
+    <script src="../js/icons.js"></script>
     <script src="../js/auth.js"></script>
 
 </body>

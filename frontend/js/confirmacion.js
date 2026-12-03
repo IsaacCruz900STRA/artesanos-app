@@ -1,5 +1,5 @@
-const emojis = { 'Textiles':'🧵','Cerámica':'🏺','Joyería':'💎','Mezcal':'🥃','Alimentos':'🌶️','Madera':'🪆' };
-    const emojiDefault = '🎨';
+const iconosCategoria = { Textiles:'textiles', Cerámica:'pottery', Joyería:'jewelry', Mezcal:'mezcal', Alimentos:'food', Madera:'wood' };
+    const iconoCategoriaDefault = 'art';
 
     // ── NAV ──
     const usuario = JSON.parse(localStorage.getItem('usuario'));
@@ -95,7 +95,7 @@ const emojis = { 'Textiles':'🧵','Cerámica':'🏺','Joyería':'💎','Mezcal'
     if (carritoGuardado.length > 0) {
       lista.innerHTML = carritoGuardado.map(item => `
         <div class="prod-item">
-          <div class="prod-emoji">${emojis[item.categoria] || emojiDefault}</div>
+          <div class="prod-emoji">${uiIcon(iconosCategoria[item.categoria] || iconoCategoriaDefault)}</div>
           <div class="prod-info">
             <strong>${item.nombre}</strong>
             <span>${item.categoria || 'Artesanía'} · ×${item.cantidad}</span>

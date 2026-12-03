@@ -103,7 +103,7 @@
     <li><a href="pages/artesanos.html">Artesanos</a></li>
     <li>
       <button class="nav-btn-carrito" onclick="window.location.href='pages/carrito.html'">
-        🛒 Carrito <span id="carrito-count">0</span>
+      <span data-icon="cart"></span> Carrito <span id="carrito-count">0</span>
       </button>
     </li>
     <li class="nav-divider"></li>
@@ -122,10 +122,10 @@
       </div>
     </div>
     <div class="hero-visual">
-      <div class="hero-card"><span class="emoji">🏺</span><h3>Cerámica Talavera</h3><p>Hecha en Puebla</p><span class="price">$320</span></div>
-      <div class="hero-card"><span class="emoji">🧵</span><h3>Bordado Oaxaqueño</h3><p>Lana 100% natural</p><span class="price">$185</span></div>
-      <div class="hero-card"><span class="emoji">🪡</span><h3>Pulsera Huichol</h3><p>Chaquira artesanal</p><span class="price">$95</span></div>
-      <div class="hero-card"><span class="emoji">🪘</span><h3>Tambor Rarámuri</h3><p>Madera y piel natural</p><span class="price">$540</span></div>
+      <div class="hero-card"><span class="emoji" data-icon="pottery"></span><h3>Cerámica Talavera</h3><p>Hecha en Puebla</p><span class="price">$320</span></div>
+      <div class="hero-card"><span class="emoji" data-icon="textiles"></span><h3>Bordado Oaxaqueño</h3><p>Lana 100% natural</p><span class="price">$185</span></div>
+      <div class="hero-card"><span class="emoji" data-icon="jewelry"></span><h3>Pulsera Huichol</h3><p>Chaquira artesanal</p><span class="price">$95</span></div>
+      <div class="hero-card"><span class="emoji" data-icon="wood"></span><h3>Tambor Rarámuri</h3><p>Madera y piel natural</p><span class="price">$540</span></div>
     </div>
   </section>
 
@@ -148,9 +148,10 @@
 
   <footer>
     <div class="footer-logo">ArtesanosMX</div>
-    <p>© 2026 ArtesanosMX — Hecho con ❤️ en México</p>
+    <p>© 2026 ArtesanosMX — Hecho en México</p>
   </footer>
 
+  <script src="js/icons.js"></script>
   <script>
     // ── NAV DINÁMICO ──
     const usuario = JSON.parse(localStorage.getItem('usuario'));
@@ -187,7 +188,7 @@
     }
 
     // ── PRODUCTOS ──
-    const emojis = ['🏺','🧵','🪡','🪘','🌺','🎨','🪆','🧶','💎','🌿'];
+    const iconosProductos = ['pottery','textiles','jewelry','wood','food','art','wood','textiles','jewelry','food'];
 
     async function cargarProductos() {
       const grid = document.getElementById('productosGrid');
@@ -201,7 +202,7 @@
         }
         grid.innerHTML = productos.map((p, i) => `
           <div class="producto-card">
-            <div class="producto-img">${emojis[i % emojis.length]}</div>
+            <div class="producto-img">${uiIcon(iconosProductos[i % iconosProductos.length])}</div>
             <div class="producto-info">
               <h3>${p.nombre}</h3>
               <p>${p.descripcion}</p>
@@ -213,7 +214,7 @@
           </div>
         `).join('');
       } catch(e) {
-        grid.innerHTML = '<div class="error-msg">⚠️ No se pudo conectar con la API. Asegúrate de que el servidor esté corriendo en <strong>localhost:3000</strong></div>';
+        grid.innerHTML = `<div class="error-msg">${uiIcon('warning')} No se pudo conectar con la API. Asegúrate de que el servidor esté corriendo en <strong>localhost:3000</strong></div>`;
       }
     }
 

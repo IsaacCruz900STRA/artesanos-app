@@ -153,7 +153,7 @@
       <li><a href="artesanos.html">Artesanos</a></li>
       <li>
         <button class="nav-btn-carrito" onclick="window.location.href='carrito.html'">
-          🛒 Carrito <span id="carrito-count">0</span>
+          <span data-icon="cart"></span> Carrito <span id="carrito-count">0</span>
         </button>
       </li>
       <li class="nav-divider"></li>
@@ -165,7 +165,7 @@
   <!-- STEPPER -->
   <div class="stepper">
     <a href="carrito.html" class="step">
-      <div class="step-num done">✓</div>
+      <div class="step-num done"><span data-icon="check"></span></div>
       <span class="step-label done">Carrito</span>
     </a>
     <div class="step-line done"></div>
@@ -287,19 +287,19 @@
         <div class="radio-opciones">
           <label class="radio-opcion">
             <input type="radio" name="pago" value="tarjeta" checked onchange="toggleTarjeta(this)">
-            <div class="radio-opcion-info"><strong>💳 Tarjeta de crédito / débito</strong></div>
+            <div class="radio-opcion-info"><strong><span data-icon="card"></span> Tarjeta de crédito / débito</strong></div>
           </label>
           <label class="radio-opcion">
             <input type="radio" name="pago" value="spei" onchange="toggleTarjeta(this)">
-            <div class="radio-opcion-info"><strong>🏦 Transferencia bancaria (SPEI)</strong></div>
+            <div class="radio-opcion-info"><strong><span data-icon="bank"></span> Transferencia bancaria (SPEI)</strong></div>
           </label>
           <label class="radio-opcion">
             <input type="radio" name="pago" value="oxxo" onchange="toggleTarjeta(this)">
-            <div class="radio-opcion-info"><strong>🏪 Pago en OXXO</strong></div>
+            <div class="radio-opcion-info"><strong><span data-icon="store"></span> Pago en OXXO</strong></div>
           </label>
           <label class="radio-opcion">
             <input type="radio" name="pago" value="paypal" onchange="toggleTarjeta(this)">
-            <div class="radio-opcion-info"><strong>🅿️ PayPal</strong></div>
+            <div class="radio-opcion-info"><strong><span data-icon="card"></span> PayPal</strong></div>
           </label>
         </div>
 
@@ -333,7 +333,7 @@
     <!-- RESUMEN -->
     <aside>
       <div class="resumen-card">
-        <h2>🛒 Resumen del Pedido</h2>
+        <h2><span data-icon="cart"></span> Resumen del Pedido</h2>
 
         <div class="resumen-items" id="resumen-items">
           <!-- se llena desde localStorage -->
@@ -368,14 +368,14 @@
         </div>
 
         <button class="btn-pagar" onclick="confirmarPago()">Confirmar y Pagar</button>
-        <p class="ssl-note">🔒 Pago seguro con cifrado SSL. Tus datos están protegidos.</p>
+        <p class="ssl-note"><span data-icon="lock"></span> Pago seguro con cifrado SSL. Tus datos están protegidos.</p>
 
         <hr class="divider">
 
         <div class="garantias">
-          <div class="garantia-row">✅ Comercio justo — el artesano recibe el 100%</div>
-          <div class="garantia-row">🔄 Devoluciones en 30 días</div>
-          <div class="garantia-row">📦 Empaque artesanal y sustentable</div>
+          <div class="garantia-row"><span data-icon="check"></span> Comercio justo — el artesano recibe el 100%</div>
+          <div class="garantia-row"><span data-icon="rotate"></span> Devoluciones en 30 días</div>
+          <div class="garantia-row"><span data-icon="package"></span> Empaque artesanal y sustentable</div>
         </div>
       </div>
     </aside>
@@ -389,10 +389,11 @@
     <a href="mailto:soporte@artesanosmx.com" class="btn-soporte">Contactar soporte</a>
   </div>
 
-  <footer>© 2026 ArtesanosMX — Hecho con ❤️ en México</footer>
+  <footer>© 2026 ArtesanosMX — Hecho en México</footer>
 
   <div class="toast" id="toast"></div>
 
+    <script src="../js/icons.js"></script>
     <script src="../js/pago.js"></script>
 
 </body>

@@ -1,13 +1,13 @@
 // ── Cupones ──
     const CUPONES = {
-      'OAXACA10':   { pct: 10, label: '10% de descuento aplicado 🎉' },
-      'ARTESANO':   { pct: 15, label: '15% descuento especial 🎉' },
-      'BIENVENIDO': { pct: 5,  label: '5% descuento de bienvenida 🎉' },
+      'OAXACA10':   { pct: 10, label: '10% de descuento aplicado' },
+      'ARTESANO':   { pct: 15, label: '15% descuento especial' },
+      'BIENVENIDO': { pct: 5,  label: '5% descuento de bienvenida' },
     };
     let cuponActivo = 0;
 
-    const emojis = { 'Textiles':'🧵','Cerámica':'🏺','Joyería':'💎','Mezcal':'🥃','Alimentos':'🌶️','Madera':'🪆' };
-    const emojiDefault = '🎨';
+    const iconosCategoria = { Textiles:'textiles', Cerámica:'pottery', Joyería:'jewelry', Mezcal:'mezcal', Alimentos:'food', Madera:'wood' };
+    const iconoCategoriaDefault = 'art';
 
     // ── Nav ──
     const usuario = JSON.parse(localStorage.getItem('usuario'));
@@ -54,14 +54,14 @@
 
       lista.innerHTML = carrito.map(item => `
         <div class="cart-item" data-id="${item.id}">
-          <div class="item-img">${emojis[item.categoria] || emojiDefault}</div>
+          <div class="item-img">${uiIcon(iconosCategoria[item.categoria] || iconoCategoriaDefault)}</div>
           <div class="item-info">
             <div class="item-nombre">${item.nombre}</div>
             <div class="item-artesano">ArtesanosMX</div>
             <span class="item-tag">${item.categoria || 'Artesanía'}</span>
           </div>
           <div class="item-right">
-            <button class="btn-delete" onclick="eliminarItem(${item.id})" title="Eliminar">✕</button>
+            <button class="btn-delete" onclick="eliminarItem(${item.id})" title="Eliminar">${uiIcon('close')}</button>
             <span class="item-precio">${formatMXN(item.precio * item.cantidad)}</span>
             <div class="qty-control">
               <button class="qty-btn" onclick="cambiarCantidad(${item.id}, -1)">−</button>

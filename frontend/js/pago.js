@@ -1,5 +1,5 @@
-const emojis = { 'Textiles':'🧵','Cerámica':'🏺','Joyería':'💎','Mezcal':'🥃','Alimentos':'🌶️','Madera':'🪆' };
-    const emojiDefault = '🎨';
+const iconosCategoria = { Textiles:'textiles', Cerámica:'pottery', Joyería:'jewelry', Mezcal:'mezcal', Alimentos:'food', Madera:'wood' };
+    const iconoCategoriaDefault = 'art';
     let costoEnvio = 99;
     let descuentoGuardado = 0;
 
@@ -64,7 +64,7 @@ const emojis = { 'Textiles':'🧵','Cerámica':'🏺','Joyería':'💎','Mezcal'
 
       items.innerHTML = carrito.map(item => `
         <div class="resumen-item">
-          <div class="resumen-item-img">${emojis[item.categoria] || emojiDefault}</div>
+          <div class="resumen-item-img">${uiIcon(iconosCategoria[item.categoria] || iconoCategoriaDefault)}</div>
           <div class="resumen-item-info">
             <strong>${item.nombre}</strong>
             <span>×${item.cantidad}</span>
@@ -130,7 +130,7 @@ const emojis = { 'Textiles':'🧵','Cerámica':'🏺','Joyería':'💎','Mezcal'
 
       for (const c of campos) {
         if (!document.getElementById(c.id).value.trim()) {
-          showToast(`⚠️ El campo "${c.label}" es requerido`);
+          showToast(`El campo "${c.label}" es requerido`);
           document.getElementById(c.id).focus();
           return;
         }
@@ -139,10 +139,10 @@ const emojis = { 'Textiles':'🧵','Cerámica':'🏺','Joyería':'💎','Mezcal'
       const metodoPago = document.querySelector('input[name="pago"]:checked').value;
       if (metodoPago === 'tarjeta') {
         const tarjeta = document.getElementById('f-tarjeta').value.replace(/\s/g,'');
-        if (tarjeta.length < 16) { showToast('⚠️ Ingresa un número de tarjeta válido'); return; }
-        if (!document.getElementById('f-nombre-tarjeta').value.trim()) { showToast('⚠️ Ingresa el nombre en la tarjeta'); return; }
-        if (!document.getElementById('f-venc').value.trim()) { showToast('⚠️ Ingresa la fecha de vencimiento'); return; }
-        if (!document.getElementById('f-cvv').value.trim()) { showToast('⚠️ Ingresa el CVV'); return; }
+        if (tarjeta.length < 16) { showToast('Ingresa un número de tarjeta válido'); return; }
+        if (!document.getElementById('f-nombre-tarjeta').value.trim()) { showToast('Ingresa el nombre en la tarjeta'); return; }
+        if (!document.getElementById('f-venc').value.trim()) { showToast('Ingresa la fecha de vencimiento'); return; }
+        if (!document.getElementById('f-cvv').value.trim()) { showToast('Ingresa el CVV'); return; }
       }
 
       // Guardar datos del pedido para confirmación
@@ -166,7 +166,7 @@ const emojis = { 'Textiles':'🧵','Cerámica':'🏺','Joyería':'💎','Mezcal'
 
       // Limpiar carrito y redirigir a confirmación
       localStorage.removeItem('carrito');
-      showToast('✅ ¡Pago procesado! Redirigiendo...');
+      showToast('¡Pago procesado! Redirigiendo...');
       setTimeout(() => window.location.href = 'confirmacion.html', 1500);
     }
 
@@ -192,7 +192,7 @@ const emojis = { 'Textiles':'🧵','Cerámica':'🏺','Joyería':'💎','Mezcal'
               select.selectedIndex = i; break;
             }
           }
-          status.textContent = `✓ ${info.response?.municipio || ''}, ${estado}`;
+          status.textContent = `${info.response?.municipio || ''}, ${estado}`;
           status.style.color = 'var(--verde)';
         } catch(e) {
           status.textContent = 'No se pudo verificar el CP';

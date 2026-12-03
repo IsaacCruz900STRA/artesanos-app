@@ -1,5 +1,5 @@
-const emojis = { 'Textiles': '🧵', 'Cerámica': '🏺', 'Joyería': '💎', 'Mezcal': '🥃', 'Alimentos': '🌶️', 'Madera': '🪆' };
-    const emojiDefault = '🎨';
+const iconosCategoria = { Textiles: 'textiles', Cerámica: 'pottery', Joyería: 'jewelry', Mezcal: 'mezcal', Alimentos: 'food', Madera: 'wood' };
+    const iconoCategoriaDefault = 'art';
     let todosLosProductos = [];
     let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
     let tipoCambio = null;
@@ -91,9 +91,10 @@ const emojis = { 'Textiles': '🧵', 'Cerámica': '🏺', 'Joyería': '💎', 'M
       }
 
       grid.innerHTML = productos.map((p, i) => {
+        const iconoProducto = uiIcon(iconosCategoria[p.categoria] || iconoCategoriaDefault);
         const imagenHtml = p.imagen_url
-          ? `<img src="frontend/**/*.html${p.imagen_url}" alt="${p.nombre}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='${emojis[p.categoria] || emojiDefault}'" />`
-          : (emojis[p.categoria] || emojiDefault);
+          ? `<img src="frontend/**/*.html${p.imagen_url}" alt="${p.nombre}" style="width:100%;height:100%;object-fit:cover;" data-fallback='${iconoProducto}' onerror="this.parentElement.innerHTML=this.dataset.fallback" />`
+          : iconoProducto;
         return `
         <div class="producto-card" onclick="window.location.href='producto_detalle.html?id=${p.id_producto}'" style="cursor:pointer;">
           <div class="producto-img" style="padding:0;overflow:hidden;">
@@ -157,13 +158,13 @@ const emojis = { 'Textiles': '🧵', 'Cerámica': '🏺', 'Joyería': '💎', 'M
     function renderCarrito() {
       const container = document.getElementById('carritoItems');
       if (carrito.length === 0) {
-        container.innerHTML = '<div class="carrito-vacio"><span class="emoji">🛒</span>Tu carrito está vacío</div>';
+        container.innerHTML = `<div class="carrito-vacio"><span class="emoji">${uiIcon('cart')}</span>Tu carrito está vacío</div>`;
         document.getElementById('carrito-total').textContent = '$0';
         return;
       }
       container.innerHTML = carrito.map(item => `
         <div class="carrito-item">
-          <div class="carrito-item-emoji">${emojis[item.categoria] || emojiDefault}</div>
+          <div class="carrito-item-emoji">${uiIcon(iconosCategoria[item.categoria] || iconoCategoriaDefault)}</div>
           <div class="carrito-item-info">
             <h4>${item.nombre}</h4>
             <p>$${Number(item.precio).toLocaleString('es-MX')}</p>

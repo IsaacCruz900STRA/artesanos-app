@@ -2,8 +2,8 @@ const usuario   = JSON.parse(localStorage.getItem('usuario'));
     const navSesion = document.getElementById('nav-sesion');
     const navChip   = document.getElementById('nav-usuario-chip');
     const container = document.getElementById('page-container');
-    const emojis    = { 'Textiles':'🧵','Cerámica':'🏺','Joyería':'💎','Mezcal':'🥃','Alimentos':'🌶️','Madera':'🪆' };
-    const emojiDefault = '🎨';
+    const iconosCategoria = { Textiles:'textiles', Cerámica:'pottery', Joyería:'jewelry', Mezcal:'mezcal', Alimentos:'food', Madera:'wood' };
+    const iconoCategoriaDefault = 'art';
     const badges = {
       'entregado':  ['badge-entregado',  'Entregado'],
       'en-camino':  ['badge-en-camino',  'En camino'],
@@ -32,7 +32,7 @@ const usuario   = JSON.parse(localStorage.getItem('usuario'));
       navSesion.innerHTML = `<a href="auth.html" class="nav-btn-login">Iniciar sesión</a>`;
       container.innerHTML = `
         <div class="no-sesion">
-          <span class="emoji">🔐</span>
+          <span class="emoji">${uiIcon('lock')}</span>
           <h2>Inicia sesión para ver tu cuenta</h2>
           <p>Necesitas una cuenta para acceder a esta sección.</p>
           <a href="auth.html" class="btn-catalogo">Iniciar sesión</a>
@@ -74,7 +74,7 @@ const usuario   = JSON.parse(localStorage.getItem('usuario'));
       // ── Render pedidos ──
       const renderPedidos = () => pedidosHistorial.length === 0
         ? `<div class="pedidos-vacio">
-             <span class="emoji">📭</span>
+             <span class="emoji">${uiIcon('inbox')}</span>
              <h3>Aún no tienes pedidos</h3>
              <p>Explora el catálogo y haz tu primera compra.</p>
              <a href="catalogo.html" class="btn-catalogo">Ir al catálogo</a>
@@ -94,7 +94,7 @@ const usuario   = JSON.parse(localStorage.getItem('usuario'));
                 </div>
                 <div class="pedido-body">
                   <div class="pedido-emojis">
-                    ${p.items.slice(0,4).map(i => `<div class="pedido-emoji-item">${emojis[i.categoria] || emojiDefault}</div>`).join('')}
+                    ${p.items.slice(0,4).map(i => `<div class="pedido-emoji-item">${uiIcon(iconosCategoria[i.categoria] || iconoCategoriaDefault)}</div>`).join('')}
                     ${p.items.length > 4 ? `<div class="pedido-emoji-item" style="font-size:0.72rem;color:var(--text-light);">+${p.items.length-4}</div>` : ''}
                   </div>
                   <div class="pedido-info">
@@ -119,16 +119,16 @@ const usuario   = JSON.parse(localStorage.getItem('usuario'));
               <span>${usuario.email}</span>
             </div>
           </div>
-          <button class="nav-item active" onclick="cambiarTab('perfil',this)"><span class="icon">👤</span> Mi perfil</button>
-          <button class="nav-item" onclick="cambiarTab('pedidos',this)"><span class="icon">📦</span> Mis pedidos</button>
-          <button class="nav-item" onclick="cambiarTab('seguridad',this)"><span class="icon">🔒</span> Seguridad</button>
+          <button class="nav-item active" onclick="cambiarTab('perfil',this)"><span class="icon">${uiIcon('user')}</span> Mi perfil</button>
+          <button class="nav-item" onclick="cambiarTab('pedidos',this)"><span class="icon">${uiIcon('package')}</span> Mis pedidos</button>
+          <button class="nav-item" onclick="cambiarTab('seguridad',this)"><span class="icon">${uiIcon('lock')}</span> Seguridad</button>
           ${usuario.rol === 'artesano' ? `
           <hr class="sidebar-divider">
           <a href="artesano_dashboard.html" class="nav-item" style="background:var(--terracota);color:#fff;text-decoration:none;font-weight:700;">
-            <span class="icon">🏺</span> Panel Artesano
+            <span class="icon">${uiIcon('pottery')}</span> Panel Artesano
           </a>` : ''}
           <hr class="sidebar-divider">
-          <button class="btn-cerrar-sesion" onclick="cerrarSesion()"><span>🚪</span> Cerrar sesión</button>
+          <button class="btn-cerrar-sesion" onclick="cerrarSesion()"><span>${uiIcon('logout')}</span> Cerrar sesión</button>
         </div>
 
         <div class="content-area">
@@ -260,8 +260,8 @@ const usuario   = JSON.parse(localStorage.getItem('usuario'));
       if (!nombre || !email) { toastInline('toast-perfil','El nombre y el correo son obligatorios.',false); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toastInline('toast-perfil','Ingresa un correo válido.',false); return; }
       localStorage.setItem('usuario', JSON.stringify({ ...usuario, nombre, email, telefono: tel }));
-      toastInline('toast-perfil','✓ Cambios guardados correctamente.',true);
-      showToast('✓ Perfil actualizado');
+      toastInline('toast-perfil','Cambios guardados correctamente.',true);
+      showToast('Perfil actualizado');
     }
 
     function resetPerfil() {
@@ -279,7 +279,7 @@ const usuario   = JSON.parse(localStorage.getItem('usuario'));
         cp:        document.getElementById('d-cp').value.trim(),
       };
       localStorage.setItem('usuario', JSON.stringify(datos));
-      showToast('✓ Dirección guardada');
+      showToast('Dirección guardada');
     }
 
     function cambiarPassword() {
@@ -292,7 +292,7 @@ const usuario   = JSON.parse(localStorage.getItem('usuario'));
       document.getElementById('pwd-actual').value    = '';
       document.getElementById('pwd-nueva').value     = '';
       document.getElementById('pwd-confirmar').value = '';
-      toastInline('toast-pwd','✓ Contraseña actualizada.',true);
+      toastInline('toast-pwd','Contraseña actualizada.',true);
     }
 
     function confirmarEliminarCuenta() {

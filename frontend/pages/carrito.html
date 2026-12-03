@@ -168,7 +168,7 @@
       <li><a href="artesanos.html">Artesanos</a></li>
       <li>
         <button class="nav-btn-carrito active" style="background:var(--terracota-dark);">
-          🛒 Carrito <span id="carrito-count">0</span>
+          <span data-icon="cart"></span> Carrito <span id="carrito-count">0</span>
         </button>
       </li>
       <li class="nav-divider"></li>
@@ -210,13 +210,13 @@
           Productos en tu carrito
           <span class="badge-count" id="badge-count">0</span>
         </h2>
-        <button class="btn-vaciar" id="btn-vaciar">🗑 Vaciar carrito</button>
+        <button class="btn-vaciar" id="btn-vaciar"><span data-icon="trash"></span> Vaciar carrito</button>
       </div>
 
       <div class="cart-list" id="cart-list"></div>
 
       <div class="empty-cart" id="empty-cart">
-        <span class="emoji">🛒</span>
+        <span class="emoji" data-icon="cart"></span>
         <h3>Tu carrito está vacío</h3>
         <p>Explora el catálogo y agrega productos artesanales.</p>
         <a href="catalogo.html" class="btn-ir-catalogo">Ver Catálogo</a>
@@ -231,7 +231,7 @@
     <!-- RESUMEN -->
     <aside>
       <div class="resumen-card">
-        <h2>📋 Resumen del Pedido</h2>
+        <h2><span data-icon="package"></span> Resumen del Pedido</h2>
 
         <label class="cupon-label">Cupón de descuento</label>
         <div class="cupon-row">
@@ -271,14 +271,14 @@
         <button class="btn-checkout" id="btn-checkout" onclick="irAPago()">
           Continuar al Pago →
         </button>
-        <p class="ssl-note">🔒 Pago seguro con cifrado SSL</p>
+        <p class="ssl-note"><span data-icon="lock"></span> Pago seguro con cifrado SSL</p>
 
         <hr class="divider">
 
         <div class="garantias">
-          <div class="garantia-row">✅ Comercio justo — el artesano recibe el 100%</div>
-          <div class="garantia-row">🔄 Devoluciones en 30 días</div>
-          <div class="garantia-row">📦 Empaque artesanal y sustentable</div>
+          <div class="garantia-row"><span data-icon="check"></span> Comercio justo — el artesano recibe el 100%</div>
+          <div class="garantia-row"><span data-icon="rotate"></span> Devoluciones en 30 días</div>
+          <div class="garantia-row"><span data-icon="package"></span> Empaque artesanal y sustentable</div>
         </div>
       </div>
     </aside>
@@ -292,7 +292,9 @@
     <a href="mailto:soporte@artesanosmx.com" class="btn-soporte">Contactar soporte</a>
   </div>
 
-  <footer>© 2026 ArtesanosMX — Hecho con ❤️ en México</footer>
+  <footer>© 2026 ArtesanosMX — Hecho en México</footer>
+
+    <script src="../js/icons.js"></script>
 
   <div class="toast" id="toast"></div>
 

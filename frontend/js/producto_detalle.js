@@ -1,6 +1,6 @@
 const API    = '/api';
-    const emojis = { 'Textiles':'🧵','Cerámica':'🏺','Joyería':'💎','Mezcal':'🥃','Alimentos':'🌶️','Madera':'🪆' };
-    const emojiDefault = '🎨';
+    const iconosCategoria = { Textiles:'textiles', Cerámica:'pottery', Joyería:'jewelry', Mezcal:'mezcal', Alimentos:'food', Madera:'wood' };
+    const iconoCategoriaDefault = 'art';
     let tipoCambio = null;
 
     // ── API Tipo de cambio ──
@@ -80,7 +80,7 @@ const API    = '/api';
       } catch(e) {
         document.getElementById('contenido').innerHTML = `
           <div class="loading">
-            <div style="font-size:2.5rem;margin-bottom:1rem;">😕</div>
+            <div style="font-size:2.5rem;margin-bottom:1rem;">${uiIcon('search')}</div>
             <p>No se encontró el producto.</p>
             <a href="catalogo.html" style="color:var(--terracota);font-weight:600;">← Volver al catálogo</a>
           </div>`;
@@ -91,9 +91,10 @@ const API    = '/api';
       document.title = `${p.nombre} — ArtesanosMX`;
       document.getElementById('breadcrumb-nombre').textContent = p.nombre;
 
+      const iconoProducto = uiIcon(iconosCategoria[p.categoria] || iconoCategoriaDefault);
       const imagenHtml = p.imagen_url
-        ? `<img src="${API.replace('/api','')}${p.imagen_url}" alt="${p.nombre}" onerror="this.parentElement.innerHTML='${emojis[p.categoria]||emojiDefault}'" />`
-        : emojis[p.categoria] || emojiDefault;
+        ? `<img src="${API.replace('/api','')}${p.imagen_url}" alt="${p.nombre}" data-fallback='${iconoProducto}' onerror="this.parentElement.innerHTML=this.dataset.fallback" />`
+        : iconoProducto;
 
       document.getElementById('contenido').innerHTML = `
         <div class="producto-grid">
@@ -122,7 +123,7 @@ const API    = '/api';
 
             <!-- Botones -->
             <div class="btns-accion">
-              <button class="btn-agregar-grande" onclick="agregarAlCarrito()">🛒 Agregar al carrito</button>
+              <button class="btn-agregar-grande" onclick="agregarAlCarrito()">${uiIcon('cart')} Agregar al carrito</button>
               <button class="btn-carrito-grande" onclick="comprarAhora()">Comprar ahora</button>
             </div>
 
@@ -152,10 +153,10 @@ const API    = '/api';
 
             <!-- Garantías -->
             <div class="garantias">
-              <div class="garantia">✅ Comercio justo — el artesano recibe el 100%</div>
-              <div class="garantia">🔄 Devoluciones en 30 días</div>
-              <div class="garantia">📦 Empaque artesanal y sustentable</div>
-              <div class="garantia">🔒 Pago seguro con cifrado SSL</div>
+              <div class="garantia">${uiIcon('check')} Comercio justo — el artesano recibe el 100%</div>
+              <div class="garantia">${uiIcon('rotate')} Devoluciones en 30 días</div>
+              <div class="garantia">${uiIcon('package')} Empaque artesanal y sustentable</div>
+              <div class="garantia">${uiIcon('lock')} Pago seguro con cifrado SSL</div>
             </div>
           </div>
         </div>
@@ -194,7 +195,7 @@ const API    = '/api';
       }
       localStorage.setItem('carrito', JSON.stringify(carrito));
       document.getElementById('carrito-count').textContent = carrito.reduce((a,i) => a + i.cantidad, 0);
-      showToast(`✓ ${productoActual.nombre} agregado al carrito`);
+      showToast(`${productoActual.nombre} agregado al carrito`);
     }
 
     function comprarAhora() {
@@ -220,9 +221,10 @@ const API    = '/api';
         }
 
         grid.innerHTML = filtrados.map(p => {
+          const iconoProducto = uiIcon(iconosCategoria[p.categoria] || iconoCategoriaDefault);
           const img = p.imagen_url
-            ? `<img src="${API.replace('/api','')}${p.imagen_url}" alt="${p.nombre}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='${emojis[p.categoria]||emojiDefault}'" />`
-            : (emojis[p.categoria] || emojiDefault);
+            ? `<img src="${API.replace('/api','')}${p.imagen_url}" alt="${p.nombre}" style="width:100%;height:100%;object-fit:cover;" data-fallback='${iconoProducto}' onerror="this.parentElement.innerHTML=this.dataset.fallback" />`
+            : iconoProducto;
           return `
             <a href="producto_detalle.html?id=${p.id_producto}" class="rel-card">
               <div class="rel-img">${img}</div>

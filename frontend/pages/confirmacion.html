@@ -145,7 +145,7 @@
       <li><a href="artesanos.html">Artesanos</a></li>
       <li>
         <button class="nav-btn-carrito" onclick="window.location.href='carrito.html'">
-          🛒 Carrito <span id="carrito-count">0</span>
+          <span data-icon="cart"></span> Carrito <span id="carrito-count">0</span>
         </button>
       </li>
       <li class="nav-divider"></li>
@@ -157,17 +157,17 @@
   <!-- STEPPER — todos done -->
   <div class="stepper">
     <a href="carrito.html" class="step">
-      <div class="step-num done">✓</div>
+      <div class="step-num done"><span data-icon="check"></span></div>
       <span class="step-label done">Carrito</span>
     </a>
     <div class="step-line"></div>
     <a href="pago.html" class="step">
-      <div class="step-num done">✓</div>
+      <div class="step-num done"><span data-icon="check"></span></div>
       <span class="step-label done">Envío</span>
     </a>
     <div class="step-line"></div>
     <span class="step">
-      <div class="step-num done">✓</div>
+      <div class="step-num done"><span data-icon="check"></span></div>
       <span class="step-label done">Pago</span>
     </span>
     <div class="step-line"></div>
@@ -179,7 +179,7 @@
 
   <!-- HERO -->
   <div class="confirmacion-hero">
-    <div class="check-circle">✓</div>
+    <div class="check-circle"><span data-icon="check"></span></div>
     <h1>¡Pedido confirmado!</h1>
     <p>Gracias por tu compra. Tu pedido está en camino.</p>
     <div class="num-pedido" id="num-pedido">#AMX-000000</div>
@@ -192,7 +192,7 @@
 
       <!-- Datos de envío -->
       <div class="card">
-        <div class="card-titulo">📦 Detalles de Envío</div>
+        <div class="card-titulo"><span data-icon="package"></span> Detalles de Envío</div>
         <div class="envio-grid" id="envio-detalle">
           <div class="envio-campo"><h4>Destinatario</h4><p id="d-nombre">—</p></div>
           <div class="envio-campo"><h4>Correo</h4><p id="d-email">—</p></div>
@@ -207,10 +207,10 @@
 
       <!-- Estado del pedido -->
       <div class="card">
-        <div class="card-titulo">🚚 Estado del Pedido</div>
+        <div class="card-titulo"><span data-icon="truck"></span> Estado del Pedido</div>
         <div class="timeline">
           <div class="timeline-item">
-            <div class="timeline-dot done">✓</div>
+            <div class="timeline-dot done"><span data-icon="check"></span></div>
             <div class="timeline-info">
               <h4>Pedido recibido</h4>
               <p id="fecha-pedido">Hoy</p>
@@ -242,7 +242,7 @@
 
       <!-- Productos -->
       <div class="card">
-        <div class="card-titulo">🏺 Productos del Pedido</div>
+        <div class="card-titulo"><span data-icon="pottery"></span> Productos del Pedido</div>
         <div class="productos-lista" id="productos-confirmacion">
           <!-- se llena desde sessionStorage -->
         </div>
@@ -253,7 +253,7 @@
     <!-- RESUMEN LATERAL -->
     <aside>
       <div class="resumen-card">
-        <h2>📋 Resumen del Pago</h2>
+        <h2><span data-icon="card"></span> Resumen del Pago</h2>
 
         <div class="desglose">
           <div class="desglose-row"><span class="label">Subtotal</span><span id="r-subtotal">—</span></div>
@@ -270,7 +270,7 @@
         </div>
 
         <div class="nota-email">
-          📧 Se enviará un resumen a tu correo electrónico.
+          <span data-icon="mail"></span> Se enviará un resumen a tu correo electrónico.
         </div>
 
         <div class="acciones">
@@ -282,8 +282,9 @@
 
   </div>
 
-  <footer>© 2026 ArtesanosMX — Hecho con ❤️ en México</footer>
+  <footer>© 2026 ArtesanosMX — Hecho en México</footer>
 
+    <script src="../js/icons.js"></script>
     <script src="../js/confirmacion.js"></script>
 
 </body>
