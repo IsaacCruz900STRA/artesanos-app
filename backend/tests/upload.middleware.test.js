@@ -1,6 +1,5 @@
 
-const multer = require('multer');
-const fs = require('fs');
+let fs;
 
 jest.mock('fs', () => ({
   ...jest.requireActual('fs'),
@@ -26,6 +25,7 @@ describe('Upload middleware', () => {
     jest.resetModules();
     jest.clearAllMocks();
 
+    fs = require('fs');
     fs.existsSync.mockReturnValue(false);
 
     upload = require('../middlewares/upload.middleware');
@@ -44,9 +44,12 @@ describe('Upload middleware', () => {
   });
 
   test('no crea carpetas que ya existen', () => {
-    fs.existsSync.mockReturnValue(true);
-
     jest.resetModules();
+
+    fs = require('fs');
+    fs.existsSync.mockReturnValue(true);
+    fs.mkdirSync.mockClear();
+
     require('../middlewares/upload.middleware');
 
     expect(fs.mkdirSync).not.toHaveBeenCalled();
@@ -58,29 +61,31 @@ describe('Upload middleware', () => {
 
   test('selecciona la carpeta de productos por defecto', () => {
     const cb = jest.fn();
-    const req = { params: {} };
-    const file = {};
 
-    upload.options.storage.destination(req, file, cb);
+    upload.options.storage.destination(
+      { params: {} },
+      {},
+      cb
+    );
 
     expect(cb).toHaveBeenCalledWith(null, 'uploads/productos');
   });
 
   test('selecciona la carpeta de artesanos', () => {
     const cb = jest.fn();
-    const req = { params: { tipo: 'artesanos' } };
-    const file = {};
 
-    upload.options.storage.destination(req, file, cb);
+    upload.options.storage.destination(
+      { params: { tipo: 'artesanos' } },
+      {},
+      cb
+    );
 
     expect(cb).toHaveBeenCalledWith(null, 'uploads/artesanos');
   });
 
   test('genera un nombre limpio y único para el archivo', () => {
     const cb = jest.fn();
-    const fechaOriginal = Date.now;
-
-    Date.now = jest.fn(() => 123456);
+    const spy = jest.spyOn(Date, 'now').mockReturnValue(123456);
 
     upload.options.storage.filename(
       {},
@@ -93,26 +98,29 @@ describe('Upload middleware', () => {
       '123456-mi-foto.png'
     );
 
-    Date.now = fechaOriginal;
+    spy.mockRestore();
   });
 
-  test.each(['imagen.jpg', 'imagen.jpeg', 'imagen.png', 'imagen.webp', 'imagen.gif'])(
-    'acepta el archivo %s',
-    nombre => {
-      const cb = jest.fn();
+  test.each([
+    'imagen.jpg',
+    'imagen.jpeg',
+    'imagen.png',
+    'imagen.webp',
+    'imagen.gif'
+  ])('acepta el archivo %s', nombre => {
+    const cb = jest.fn();
 
-      upload.options.fileFilter(
-        {},
-        {
-          originalname: nombre,
-          mimetype: `image/${nombre.split('.').pop()}`
-        },
-        cb
-      );
+    upload.options.fileFilter(
+      {},
+      {
+        originalname: nombre,
+        mimetype: `image/${nombre.split('.').pop()}`
+      },
+      cb
+    );
 
-      expect(cb).toHaveBeenCalledWith(null, true);
-    }
-  );
+    expect(cb).toHaveBeenCalledWith(null, true);
+  });
 
   test('rechaza archivos que no son imágenes', () => {
     const cb = jest.fn();
